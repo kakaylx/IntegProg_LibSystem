@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            width: 70%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+        div { margin-bottom: 10px; }
+        button { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Books List</h1>
+
+    <h2>Add a New Book</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        <div>
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label><br>
+            {{ form.title }}
+            {% if form.title.errors %}
+                <div style="color: red;">{{ form.title.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="{{ form.author.id_for_label }}">{{ form.author.label }}</label><br>
+            {{ form.author }}
+            {% if form.author.errors %}
+                <div style="color: red;">{{ form.author.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit">➕ Add Book</button>
+    </form>
+
+    {% if book_s %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for book in book_s %}
+                <tr>
+                    <td>{{ book.book_id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.author.au_fname }} {{ book.author.au_lname }}</td>
+                    <td>
+    <a href="{% url 'main:delete_book' book.book_id %}">🗑️ Delete</a>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No books available.</p>
+    {% endif %}
+</body>
+</html>

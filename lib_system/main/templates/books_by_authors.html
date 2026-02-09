@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Books by {{ author.au_fname }} {{ author.au_lname }}</title>
+</head>
+<body>
+    <h1>Books by {{ author.au_fname }} {{ author.au_lname }}</h1>
+
+    {% if books %}
+        <ul>
+            {% for book in books %}
+                <li>{{ book.title }} {% if book.pub_date %} ({{ book.pub_date }}){% endif %}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No books found for this author.</p>
+    {% endif %}
+
+    <p><a href="{% url 'authors_list' %}">Back to Authors</a></p>
+</body>
+</html>

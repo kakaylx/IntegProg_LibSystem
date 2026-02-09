@@ -1,0 +1,38 @@
+<h2>Add a New Library</h2>
+<form method="POST">
+    {% csrf_token %}
+    <div>
+        <label for="{{ form.lib_name.id_for_label }}">{{ form.lib_name.label }}</label><br>
+        {{ form.lib_name }}
+        {% if form.lib_name.errors %}
+            <div style="color: red;">{{ form.lib_name.errors }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" style="margin-top: 5px;">➕ Add Library</button>
+</form>
+
+<hr>
+
+<h2>Libraries List</h2>
+
+{% if libraries %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Library Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for library in libraries %}
+        <tr>
+            <td>{{ library.lib_id }}</td>
+            <td>{{ library.lib_name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No libraries available.</p>
+{% endif %}

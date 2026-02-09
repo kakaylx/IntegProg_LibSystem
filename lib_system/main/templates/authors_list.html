@@ -1,0 +1,32 @@
+<h2>Author List</h2>
+
+<!-- Form to add a new author -->
+<h3>Add a New Author</h3>
+<form method="POST" action="" style="display: flex; flex-direction: column; max-width: 300px;">
+    {% csrf_token %}
+
+    <label for="id_au_fname">First Name:</label>
+    <input type="text" name="au_fname" id="id_au_fname" required style="margin-bottom: 10px;">
+
+    <label for="id_au_lname">Last Name:</label>
+    <input type="text" name="au_lname" id="id_au_lname" required style="margin-bottom: 10px;">
+
+    <button type="submit" style="width: 200px;">➕ Add Author</button>
+</form>
+
+<hr>
+
+<ul>
+    {% for author in authors %}
+        <li>
+            <a href="{% url 'main:books_by_authors' author.author_id %}">
+                {{ author.au_fname }} {{ author.au_lname }}
+            </a>
+            <small>
+                ({{ author.books.count }} book{{ author.books.count|pluralize }})
+            </small>
+        </li>
+    {% empty %}
+        <li>No authors found.</li>
+    {% endfor %}
+</ul>
